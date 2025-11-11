@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: ecommerce-store
+
+server :
+  port: 3020
