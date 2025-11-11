@@ -4,3 +4,10 @@ spring:
 
 server :
   port: 3020
+
+nthOrderCount: 10
+
+logging:
+  level:
+    root: DEBUG
+    com.learn.ecommerce_store: DEBUG
