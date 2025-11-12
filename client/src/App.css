@@ -1,0 +1,270 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #222;
+  color: #ddd;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.store-analytics {
+  background-color: #333;
+  padding: 15px;
+  border-bottom: 1px solid #555;
+}
+
+.store-analytics h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.analytics-grid > div {
+  padding: 8px;
+  background-color: #2a2a2a;
+}
+
+.analytics-grid > div > div:first-child {
+  font-size: 0.85rem;
+  color: #999;
+  margin-bottom: 5px;
+}
+
+.analytics-grid > div > div:last-child {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.user-section {
+  padding: 12px 15px;
+  background-color: #333;
+  border-bottom: 1px solid #555;
+}
+
+.user-section label {
+  margin-right: 8px;
+}
+
+.user-section input {
+  padding: 6px 8px;
+  border: 1px solid #555;
+  background-color: #2a2a2a;
+  color: #fff;
+  width: 80px;
+}
+
+.message {
+  padding: 10px 15px;
+  background-color: #2a5;
+  color: #fff;
+  text-align: center;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  gap: 15px;
+  padding: 15px;
+}
+
+.items-section {
+  background-color: #333;
+  border: 1px solid #555;
+  padding: 15px;
+}
+
+.item-list h2 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.item-card {
+  background-color: #2a2a2a;
+  border: 1px solid #555;
+  padding: 12px;
+}
+
+.item-card h3 {
+  font-size: 1rem;
+  margin: 8px 0;
+}
+
+.item-card p {
+  font-size: 0.85rem;
+  color: #aaa;
+  margin: 6px 0;
+}
+
+.item-price {
+  color: #5ad;
+  font-weight: bold;
+  font-size: 1rem !important;
+}
+
+.item-card button {
+  width: 100%;
+  padding: 8px;
+  margin-top: 8px;
+  background-color: #5ad;
+  color: #000;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.item-card button:hover {
+  background-color: #6be;
+}
+
+.cart-wrapper {
+  position: sticky;
+  top: 15px;
+}
+
+.cart-section {
+  background-color: #333;
+  border: 1px solid #555;
+  padding: 15px;
+}
+
+.cart-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+}
+
+.cart-section > button {
+  margin-bottom: 12px;
+  padding: 6px 12px;
+  background-color: #844;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+.cart-section > button:hover {
+  background-color: #955;
+}
+
+.cart-items {
+  margin-bottom: 12px;
+}
+
+.cart-items p {
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: #999;
+}
+
+.cart-item-card {
+  background-color: #2a2a2a;
+  border: 1px solid #555;
+  padding: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cart-item-card span {
+  font-size: 0.9rem;
+}
+
+.cart-item-card span:last-child {
+  color: #5ad;
+  font-weight: bold;
+}
+
+.coupon-section {
+  margin: 12px 0;
+  padding: 10px;
+  background-color: #2a2a2a;
+  border: 1px solid #555;
+}
+
+.coupon-section input[type="text"] {
+  width: 100%;
+  padding: 6px;
+  margin-bottom: 8px;
+  background-color: #222;
+  border: 1px solid #555;
+  color: #fff;
+}
+
+.coupon-section label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #8e8;
+}
+
+.coupon-section input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+.cart-total {
+  padding: 10px 0;
+  border-top: 1px solid #555;
+  margin: 12px 0;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.cart-section > button:last-child {
+  width: 100%;
+  padding: 10px;
+  background-color: #5a5;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.cart-section > button:last-child:hover {
+  background-color: #6b6;
+}
+
+@media (max-width: 1000px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .cart-wrapper {
+    position: static;
+  }
+  
+  .analytics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .items-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
