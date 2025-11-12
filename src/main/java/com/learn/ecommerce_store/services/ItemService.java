@@ -4,6 +4,7 @@ import com.learn.ecommerce_store.dao.ItemDAO;
 import com.learn.ecommerce_store.dto.ItemFetchResponseDTO;
 import com.learn.ecommerce_store.exception.InvalidUserInputException;
 import com.learn.ecommerce_store.models.Item;
+import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -12,13 +13,10 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class ItemService {
-    private ItemDAO itemRepositoryDAO;
+    private final ItemDAO itemRepositoryDAO;
     private static final Logger LOGGER = LoggerFactory.getLogger(ItemService.class);
-
-    public ItemService(ItemDAO itemRepositoryDAO) {
-        this.itemRepositoryDAO = itemRepositoryDAO;
-    }
 
     public ItemFetchResponseDTO fetchItems(Optional<Integer> offset, Optional<Integer> limit) {
 
