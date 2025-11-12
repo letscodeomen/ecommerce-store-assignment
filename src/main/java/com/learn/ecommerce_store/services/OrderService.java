@@ -3,6 +3,7 @@ package com.learn.ecommerce_store.services;
 import com.learn.ecommerce_store.dao.OrderDAO;
 import com.learn.ecommerce_store.dao.UserCartDAO;
 import com.learn.ecommerce_store.dto.CartItemDTO;
+import com.learn.ecommerce_store.dto.FetchStoreAnalyticsDTO;
 import com.learn.ecommerce_store.dto.OrderResponseDTO;
 import com.learn.ecommerce_store.exception.InvalidUserInputException;
 import com.learn.ecommerce_store.models.Order;
@@ -82,5 +83,19 @@ public class OrderService {
 
     public Order getOrder(String orderId) {
         return orderDAO.getOrder(orderId);
+    }
+
+    public FetchStoreAnalyticsDTO storeAnalytics() {
+        double discountAmount = orderDAO.getTotalOrderDiscountAmount();
+        double totalAmount = orderDAO.getTotalOrderAmount();
+        int totalQuantity = orderDAO.getTotalQuantity();
+        List<String> coupons = couponService.getAllCoupon().getCoupons();
+
+        return FetchStoreAnalyticsDTO.builder()
+                .itemsQuantity(totalQuantity)
+                .totalAmount(totalAmount)
+                .discountAmount(discountAmount)
+                .coupons(coupons)
+                .build();
     }
 }

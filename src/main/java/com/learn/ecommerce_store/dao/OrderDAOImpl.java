@@ -8,6 +8,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class OrderDAOImpl implements OrderDAO {
@@ -34,5 +36,19 @@ public class OrderDAOImpl implements OrderDAO {
     public double getTotalOrderAmount() {
         LOGGER.debug("Get Total Order Amount");
         return orderRepository.getTotalOrderAmount();
+    }
+
+    public double getTotalOrderDiscountAmount() {
+        LOGGER.debug("Get Total Order Discount Amount");
+        return orderRepository.getTotalOrderDiscountAmount();
+    }
+
+    public int getTotalQuantity() {
+        LOGGER.debug("Get Total Order Item Quantity");
+        return orderRepository.getTotalQuantity();
+    }
+
+    public List<Order> getAllOrder() {
+        return orderRepository.getAllOrder();
     }
 }

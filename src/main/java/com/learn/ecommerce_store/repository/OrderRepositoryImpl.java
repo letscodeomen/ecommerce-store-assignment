@@ -40,10 +40,29 @@ public class OrderRepositoryImpl implements OrderRepository{
         return orderMapping.size();
     }
 
+    public List<Order> getAllOrder() {
+        return new ArrayList<>(orderMapping.values());
+    }
+
     public double getTotalOrderAmount() {
         return orderMapping.values()
                 .stream()
                 .mapToDouble(Order::getTotal)
+                .sum();
+    }
+
+    public int getTotalQuantity() {
+        return orderMapping.values().stream()
+                .flatMap(order -> order.getCartItems().stream())
+                .mapToInt(item -> item.getQuantity())
+                .sum();
+    }
+
+
+    public double getTotalOrderDiscountAmount() {
+        return orderMapping.values()
+                .stream()
+                .mapToDouble(Order::getDiscountAmount)
                 .sum();
     }
 }
